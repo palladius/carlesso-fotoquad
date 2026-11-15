@@ -47,6 +47,8 @@ export const MTG_RARITY_INFO = Object.freeze({
     accentHex: '#94A3B8',
     probability: 0.65,
     probabilityPct: '65.0%',
+    veoMode: 'none',
+    veoBadge: null,
     meritRule: 'Qualsiasi partita completata (score > 0)',
   },
   uncommon: {
@@ -58,29 +60,35 @@ export const MTG_RARITY_INFO = Object.freeze({
     accentHex: '#E2E8F0',
     probability: 0.25,
     probabilityPct: '25.0%',
+    veoMode: 'none',
+    veoBadge: null,
     meritRule: 'Qualsiasi partita completata (score > 0)',
   },
   rare: {
     id: 'rare',
     label: 'Rare',
-    labelIt: 'Rara (Oro)',
+    labelIt: 'Rara (Oro • Veo Muta)',
     gem: '🟡',
     borderHex: '#FACC15',
     accentHex: '#FDE047',
     probability: 0.085,
     probabilityPct: '8.5%',
-    meritRule: 'Richiede difficoltà Media/Difficile o punteggio >= 1500',
+    veoMode: 'silent',
+    veoBadge: '🔇✨ Veo 3.1 Muta',
+    meritRule: 'Richiede difficoltà Media/Difficile o punteggio >= 1500 (o 98ª Partita)',
   },
   mythic: {
     id: 'mythic',
     label: 'Mythic Rare',
-    labelIt: 'Mitica (Arancio Holo)',
+    labelIt: 'Mitica (Arancio Holo • Veo + Musica)',
     gem: '🟠',
     borderHex: '#FF6D00',
     accentHex: '#FB923C',
     probability: 0.015,
     probabilityPct: '1.5%',
-    meritRule: 'Richiede modalità Difficile/Nightmare, Boss sconfitto o Record >= 3000',
+    veoMode: 'musical',
+    veoBadge: '🎵🔥 Veo 3.1 + Musica',
+    meritRule: 'Richiede modalità Difficile/Nightmare, Boss sconfitto, Record >= 3000 o 98ª Partita',
   },
 });
 
@@ -136,7 +144,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'common',
     category: 'Goodie Creatura — Base',
     description: 'Rubino scintillante forgiato nelle condotte sotterranee del castello.',
-    image_url: `${TUBATURE_BASE}/assets/goodies/ruby2.png`,
+    image_url: 'assets/cards/front/tubature_ruby.png',
     audio_url: null,
     stats: { atk: 2, def: 3 },
   },
@@ -150,7 +158,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'common',
     category: 'Goodie Creatura — Base',
     description: 'Draghetto guardiano delle caldare a vapore: scalda l’acqua di tutto il dungeon!',
-    image_url: `${TUBATURE_BASE}/assets/goodies/dragon.png`,
+    image_url: 'assets/cards/front/tubature_dragon.png',
     audio_url: null,
     stats: { atk: 4, def: 2 },
   },
@@ -164,7 +172,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'common',
     category: 'Goodie Creatura — Base',
     description: 'Unicorno arcobaleno che purifica ogni tubo arrugginito con un colpo di corno.',
-    image_url: `${TUBATURE_BASE}/assets/goodies/unicorn.png`,
+    image_url: 'assets/cards/front/tubature_unicorn.png',
     audio_url: null,
     stats: { atk: 3, def: 3 },
   },
@@ -178,7 +186,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'common',
     category: 'Goodie Artefatto — Base',
     description: 'Macchinina turbo lanciata a tutta velocità lungo i tubi curvi del labirinto!',
-    image_url: `${TUBATURE_BASE}/assets/goodies/hotwheel.png`,
+    image_url: 'assets/cards/front/tubature_hotwheel.png',
     audio_url: null,
     stats: { atk: 4, def: 1 },
   },
@@ -192,7 +200,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'common',
     category: 'Goodie Incantesimo — Famiglia',
     description: 'La pizza preferita dopo una lunga sessione di riparazione idraulica in famiglia!',
-    image_url: `${TUBATURE_BASE}/assets/goodies/pizza.png`,
+    image_url: 'assets/cards/front/tubature_pizza.png',
     audio_url: null,
     stats: { atk: 2, def: 4 },
   },
@@ -206,7 +214,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'common',
     category: 'Goodie Creatura — Famiglia',
     description: 'Il mitico Pulcinella di Mare in versione mosaico bizantino, mascotte di casa Carlesso.',
-    image_url: `${TUBATURE_BASE}/assets/goodies/puffin.png`,
+    image_url: 'assets/cards/front/tubature_puffin.png',
     audio_url: null,
     stats: { atk: 3, def: 4 },
   },
@@ -220,7 +228,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'common',
     category: 'Goodie Sonoro — Ferrara',
     description: 'Esclamazione tipica ferrarese quando il tubo scoppia all’ultimo secondo: "MAJJAL!"',
-    image_url: `${TUBATURE_BASE}/assets/goodies/maialino.png`,
+    image_url: 'assets/cards/front/tubature_maialino.png',
     audio_url: `${TUBATURE_BASE}/assets/sounds/good-quality/majjal.mp3`,
     stats: { atk: 3, def: 3 },
   },
@@ -234,7 +242,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'common',
     category: 'Goodie Creatura — Lucilla',
     description: 'Con la sua proboscide gigante funziona come una pompa idraulica d’emergenza!',
-    image_url: `${TUBATURE_BASE}/assets/goodies/e-le-fante.png`,
+    image_url: 'assets/cards/front/tubature_e-le-fante.png',
     audio_url: null,
     stats: { atk: 2, def: 5 },
   },
@@ -248,7 +256,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'common',
     category: 'Goodie Creatura — Lucilla',
     description: 'Nuota beato nelle condotte principali aspettando che l’acqua arrivi a destinazione.',
-    image_url: `${TUBATURE_BASE}/assets/goodies/coccodrillo.png`,
+    image_url: 'assets/cards/front/tubature_coccodrillo.png',
     audio_url: null,
     stats: { atk: 4, def: 3 },
   },
@@ -262,7 +270,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'common',
     category: 'Goodie Creatura — Lucilla',
     description: 'Collo lungo come un tubo verticale 8x8 e guantoni pronti a sbloccare ogni valvola.',
-    image_url: `${TUBATURE_BASE}/assets/goodies/giraffa.png`,
+    image_url: 'assets/cards/front/tubature_giraffa.png',
     audio_url: null,
     stats: { atk: 4, def: 2 },
   },
@@ -276,7 +284,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'common',
     category: 'Goodie Creatura — Lucilla',
     description: 'Piccolo ma corazzato: nessuna pressione idraulica può scalfire la sua corazza.',
-    image_url: `${TUBATURE_BASE}/assets/goodies/rinoceronte.png`,
+    image_url: 'assets/cards/front/tubature_rinoceronte.png',
     audio_url: null,
     stats: { atk: 3, def: 5 },
   },
@@ -290,7 +298,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'uncommon',
     category: 'Goodie Eroe — Famiglia',
     description: 'Il Cavaliere dei Draghi Rossi: risolve gli incroci 6x6 con intuizioni fulminee!',
-    image_url: `${TUBATURE_BASE}/assets/goodies/alessandro.png`,
+    image_url: 'assets/cards/front/tubature_alessandro.png',
     audio_url: null,
     stats: { atk: 6, def: 5 },
   },
@@ -304,7 +312,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'uncommon',
     category: 'Goodie Eroe — Famiglia',
     description: 'Lo Speedster Blu: gira i tubi alla velocità della luce prima che scada il timer!',
-    image_url: `${TUBATURE_BASE}/assets/goodies/sebi.png`,
+    image_url: 'assets/cards/front/tubature_sebi.png',
     audio_url: null,
     stats: { atk: 5, def: 6 },
   },
@@ -318,7 +326,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'uncommon',
     category: 'Goodie Reliquia — Ferrara',
     description: 'Sacro tesoro gastronomico estense: sprigiona +100 energia in tutto il calderone!',
-    image_url: `${TUBATURE_BASE}/assets/goodies/salama.png`,
+    image_url: 'assets/cards/front/tubature_salama.png',
     audio_url: null,
     stats: { atk: 5, def: 5 },
   },
@@ -332,7 +340,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'uncommon',
     category: 'Goodie Eroe — Famiglia',
     description: 'Architetto supremo delle Tubature e Paladino d’Oro del Puffin Login Ring.',
-    image_url: `${TUBATURE_BASE}/assets/goodies/papino.png`,
+    image_url: 'assets/cards/front/tubature_papino.png',
     audio_url: null,
     stats: { atk: 6, def: 6 },
   },
@@ -346,7 +354,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'uncommon',
     category: 'Goodie Creatura — Nerd',
     description: 'Mago arcano delle condotte: trasmuta l’acqua stagnante in puro elisir dorato.',
-    image_url: `${TUBATURE_BASE}/assets/goodies/wizard.png`,
+    image_url: 'assets/cards/front/tubature_wizard.png',
     audio_url: null,
     stats: { atk: 6, def: 4 },
   },
@@ -360,7 +368,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'rare',
     category: 'Goodie Costellazione — Nerd',
     description: 'Camus dell’Acquario benedice il flusso glaciale delle tubature a zero perdite!',
-    image_url: `${TUBATURE_BASE}/assets/goodies/acquario.png`,
+    image_url: 'assets/cards/front/tubature_acquario.png',
     audio_url: null,
     stats: { atk: 8, def: 7 },
   },
@@ -374,7 +382,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'rare',
     category: 'Goodie Leggenda — Famiglia',
     description: 'Quando Ale e Seby uniscono le forze, nessun livello 8x8 può resistere!',
-    image_url: `${TUBATURE_BASE}/assets/goodies/fratelli.png`,
+    image_url: 'assets/cards/front/tubature_fratelli.png',
     audio_url: null,
     stats: { atk: 8, def: 8 },
   },
@@ -388,7 +396,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'rare',
     category: 'Goodie Artefatto — Zürich',
     description: 'Il mitico tram bianco-blu VBZ di Zurigo: puntuale al millisecondo anche sott’acqua!',
-    image_url: `${TUBATURE_BASE}/assets/goodies/tram.png`,
+    image_url: 'assets/cards/front/tubature_tram.png',
     audio_url: null,
     stats: { atk: 7, def: 8 },
   },
@@ -402,7 +410,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'rare',
     category: 'Goodie Artefatto — Nerd',
     description: 'L’acqua scorre perfino in salita sfidando la fisica grazie al motore Antigravity!',
-    image_url: `${TUBATURE_BASE}/assets/goodies/antigravity.png`,
+    image_url: 'assets/cards/front/tubature_antigravity.png',
     audio_url: null,
     stats: { atk: 8, def: 7 },
   },
@@ -416,7 +424,9 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'rare',
     category: 'Goodie Sonoro — Ferrara',
     description: 'Leggenda metropolitana ferrarese con audio originale: "Magnat al canal!"',
-    image_url: `${TUBATURE_BASE}/assets/goodies/motorino.png`,
+    image_url: 'assets/cards/front/tubature_motorino.png',
+    video_url: 'assets/cards/front/tubature_motorino.mp4',
+    video_muted: true,
     audio_url: `${TUBATURE_BASE}/assets/sounds/good-quality/magnat_al_canal.mp3`,
     stats: { atk: 8, def: 6 },
   },
@@ -431,7 +441,10 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     category: 'Goodie Mitico — Nerd',
     description:
       'Il leggendario spirito arcobaleno delle Tubature! Appare solo ai veri maestri idraulici in modalità Difficile.',
-    image_url: `${TUBATURE_BASE}/assets/goodies/schmoogle.png`,
+    image_url: 'assets/cards/front/tubature_schmoogle.png',
+    video_url: 'assets/cards/front/tubature_schmoogle.mp4',
+    video_muted: false,
+    music_url: 'assets/cards/mythic-theme.mp3',
     audio_url: null,
     stats: { atk: 10, def: 10 },
   },
@@ -533,7 +546,10 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'mythic',
     category: 'Serpente Mitico — Puffin Snake',
     description: 'Serpente leggendario lungo 25+ segmenti forgiato in modalità Hard.',
-    image_url: 'assets/ring/puffin-snake.png',
+    image_url: 'assets/cards/front/puffin_snake_golden_apple_wyrm.png',
+    video_url: 'assets/cards/front/puffin_snake_golden_apple_wyrm.mp4',
+    video_muted: false,
+    music_url: 'assets/cards/mythic-theme.mp3',
     audio_url: null,
     stats: { atk: 9, def: 9 },
   },
@@ -547,7 +563,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'rare',
     category: 'Serpente Raro — Puffin Snake',
     description: 'Scatta sulla griglia 20x13 senza mai sfiorare i bordi incandescenti.',
-    image_url: 'assets/ring/puffin-snake.png',
+    image_url: 'assets/cards/front/puffin_snake_turbo_emerald_viper.png',
     audio_url: null,
     stats: { atk: 7, def: 6 },
   },
@@ -561,7 +577,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'uncommon',
     category: 'Abilità — Puffin Snake',
     description: 'Doppia mela divorata in curva stretta a filo della propria coda!',
-    image_url: 'assets/ring/puffin-snake.png',
+    image_url: 'assets/cards/front/puffin_snake_twin_dragon_coil.png',
     audio_url: null,
     stats: { atk: 5, def: 5 },
   },
@@ -575,7 +591,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'common',
     category: 'Tesoro — Puffin Snake',
     description: '+100 punti istantanei e un anello in più per il serpente di famiglia.',
-    image_url: 'assets/ring/puffin-snake.png',
+    image_url: 'assets/cards/front/puffin_snake_pixel_apple_sprout.png',
     audio_url: null,
     stats: { atk: 3, def: 2 },
   },
@@ -591,7 +607,10 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'mythic',
     category: 'Mossa Magistrale — CarChess 3D',
     description: 'Il bacio letale della Regina sulla casa h7: vittoria senza appello!',
-    image_url: 'assets/avatars/riccardo.png',
+    image_url: 'assets/cards/front/carchess3d_queen_h7_checkmate.png',
+    video_url: 'assets/cards/front/carchess3d_queen_h7_checkmate.mp4',
+    video_muted: false,
+    music_url: 'assets/cards/mythic-theme.mp3',
     audio_url: null,
     stats: { atk: 10, def: 8 },
   },
@@ -605,7 +624,9 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'rare',
     category: 'Tattica — CarChess 3D',
     description: 'Salto a L che minaccia contemporaneamente Re e Torre avversaria.',
-    image_url: 'assets/avatars/riccardo.png',
+    image_url: 'assets/cards/front/carchess3d_grandmaster_knight_fork.png',
+    video_url: 'assets/cards/front/carchess3d_grandmaster_knight_fork.mp4',
+    video_muted: true,
     audio_url: null,
     stats: { atk: 8, def: 6 },
   },
@@ -619,7 +640,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'uncommon',
     category: 'Difesa — CarChess 3D',
     description: 'Mette al sicuro il Re dietro una muraglia impenetrabile di pedoni.',
-    image_url: 'assets/avatars/riccardo.png',
+    image_url: 'assets/cards/front/carchess3d_obsidian_rook_castle.png',
     audio_url: null,
     stats: { atk: 4, def: 7 },
   },
@@ -633,7 +654,7 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'common',
     category: 'Apertura — CarChess 3D',
     description: 'Ogni grande partita di scacchi in famiglia inizia con un passo in e4.',
-    image_url: 'assets/avatars/riccardo.png',
+    image_url: 'assets/cards/front/carchess3d_wooden_pawn_vanguard.png',
     audio_url: null,
     stats: { atk: 2, def: 3 },
   },
@@ -649,7 +670,10 @@ export const PUFFIN_CARDS_CATALOG = Object.freeze([
     rarity: 'mythic',
     category: 'Boss Mitico — Smurfs & Dragons',
     description: 'Sconfitto da Ale in modalità Nightmare senza perdere nemmeno una torre!',
-    image_url: 'assets/ring/smurfs-and-dragons.png',
+    image_url: 'assets/cards/front/smurfs_emerald_dragon_lord.png',
+    video_url: 'assets/cards/front/smurfs_emerald_dragon_lord.mp4',
+    video_muted: false,
+    music_url: 'assets/cards/mythic-theme.mp3',
     audio_url: null,
     stats: { atk: 10, def: 10 },
   },
@@ -1051,6 +1075,161 @@ export const DEFAULT_DUMMY_USER_CARDS = Object.freeze([
     last_unlocked_at: '2026-11-02T16:39:50.000Z',
     best_score_context: 3100,
   },
+  // ─── REAL UNLOCKED CARDS FROM FIRESTORE MATCHES (Riccardo, Ale, Seby) ───
+  {
+    id: 'riccardo__puffin-snake__golden_apple_wyrm',
+    player_id: 'riccardo',
+    card_id: 'puffin-snake:golden_apple_wyrm',
+    game_id: 'puffin-snake',
+    rarity: 'mythic',
+    count: 1,
+    first_unlocked_at: '2026-11-07T10:57:39.516Z',
+    last_unlocked_at: '2026-11-07T10:57:39.516Z',
+    best_score_context: 9800,
+  },
+  {
+    id: 'riccardo__puffin-snake__turbo_emerald_viper',
+    player_id: 'riccardo',
+    card_id: 'puffin-snake:turbo_emerald_viper',
+    game_id: 'puffin-snake',
+    rarity: 'rare',
+    count: 2,
+    first_unlocked_at: '2026-11-07T10:48:26.697Z',
+    last_unlocked_at: '2026-11-08T14:12:39.815Z',
+    best_score_context: 4200,
+  },
+  {
+    id: 'riccardo__puffin-snake__twin_dragon_coil',
+    player_id: 'riccardo',
+    card_id: 'puffin-snake:twin_dragon_coil',
+    game_id: 'puffin-snake',
+    rarity: 'uncommon',
+    count: 1,
+    first_unlocked_at: '2026-11-09T07:30:40.600Z',
+    last_unlocked_at: '2026-11-09T07:30:40.600Z',
+    best_score_context: 900,
+  },
+  {
+    id: 'riccardo__kids-jigsaw-puzzle__golden_corner_keystone',
+    player_id: 'riccardo',
+    card_id: 'kids-jigsaw-puzzle:golden_corner_keystone',
+    game_id: 'kids-jigsaw-puzzle',
+    rarity: 'rare',
+    count: 2,
+    first_unlocked_at: '2026-11-07T17:19:10.655Z',
+    last_unlocked_at: '2026-11-09T07:32:28.815Z',
+    best_score_context: 137872,
+  },
+  {
+    id: 'riccardo__kids-jigsaw-puzzle__magnetic_snap_trio',
+    player_id: 'riccardo',
+    card_id: 'kids-jigsaw-puzzle:magnetic_snap_trio',
+    game_id: 'kids-jigsaw-puzzle',
+    rarity: 'uncommon',
+    count: 3,
+    first_unlocked_at: '2026-11-07T17:17:40.335Z',
+    last_unlocked_at: '2026-11-08T13:03:41.152Z',
+    best_score_context: 137872,
+  },
+  {
+    id: 'ale__puffin-snake__twin_dragon_coil',
+    player_id: 'ale',
+    card_id: 'puffin-snake:twin_dragon_coil',
+    game_id: 'puffin-snake',
+    rarity: 'uncommon',
+    count: 2,
+    first_unlocked_at: '2026-11-07T10:51:12.343Z',
+    last_unlocked_at: '2026-11-08T16:24:20.786Z',
+    best_score_context: 1100,
+  },
+  {
+    id: 'ale__puffin-snake__pixel_apple_sprout',
+    player_id: 'ale',
+    card_id: 'puffin-snake:pixel_apple_sprout',
+    game_id: 'puffin-snake',
+    rarity: 'common',
+    count: 4,
+    first_unlocked_at: '2026-11-07T10:46:55.455Z',
+    last_unlocked_at: '2026-11-07T14:48:58.893Z',
+    best_score_context: 1000,
+  },
+  {
+    id: 'ale__kids-jigsaw-puzzle__golden_corner_keystone',
+    player_id: 'ale',
+    card_id: 'kids-jigsaw-puzzle:golden_corner_keystone',
+    game_id: 'kids-jigsaw-puzzle',
+    rarity: 'rare',
+    count: 1,
+    first_unlocked_at: '2026-11-08T11:06:38.443Z',
+    last_unlocked_at: '2026-11-08T11:06:38.443Z',
+    best_score_context: 94814,
+  },
+  {
+    id: 'ale__kids-jigsaw-puzzle__magnetic_snap_trio',
+    player_id: 'ale',
+    card_id: 'kids-jigsaw-puzzle:magnetic_snap_trio',
+    game_id: 'kids-jigsaw-puzzle',
+    rarity: 'uncommon',
+    count: 2,
+    first_unlocked_at: '2026-11-07T17:15:53.743Z',
+    last_unlocked_at: '2026-11-08T16:56:50.300Z',
+    best_score_context: 88275,
+  },
+  {
+    id: 'ale__ale-french__accent_aigu_paladin',
+    player_id: 'ale',
+    card_id: 'ale-french:accent_aigu_paladin',
+    game_id: 'ale-french',
+    rarity: 'uncommon',
+    count: 1,
+    first_unlocked_at: '2026-11-08T08:54:33.722Z',
+    last_unlocked_at: '2026-11-08T08:54:33.722Z',
+    best_score_context: 12,
+  },
+  {
+    id: 'seby__tubature__drago',
+    player_id: 'seby',
+    card_id: 'tubature:drago',
+    game_id: 'tubature',
+    rarity: 'rare',
+    count: 1,
+    first_unlocked_at: '2026-11-08T10:37:17.763Z',
+    last_unlocked_at: '2026-11-08T10:37:17.763Z',
+    best_score_context: 5475,
+  },
+  {
+    id: 'seby__puffin-snake__pixel_apple_sprout',
+    player_id: 'seby',
+    card_id: 'puffin-snake:pixel_apple_sprout',
+    game_id: 'puffin-snake',
+    rarity: 'common',
+    count: 2,
+    first_unlocked_at: '2026-11-07T11:05:49.437Z',
+    last_unlocked_at: '2026-11-07T14:43:50.961Z',
+    best_score_context: 900,
+  },
+  {
+    id: 'seby__kids-jigsaw-puzzle__magnetic_snap_trio',
+    player_id: 'seby',
+    card_id: 'kids-jigsaw-puzzle:magnetic_snap_trio',
+    game_id: 'kids-jigsaw-puzzle',
+    rarity: 'uncommon',
+    count: 1,
+    first_unlocked_at: '2026-11-08T17:46:25.601Z',
+    last_unlocked_at: '2026-11-08T17:46:25.601Z',
+    best_score_context: 51200,
+  },
+  {
+    id: 'seby__kids-jigsaw-puzzle__starter_wooden_piece',
+    player_id: 'seby',
+    card_id: 'kids-jigsaw-puzzle:starter_wooden_piece',
+    game_id: 'kids-jigsaw-puzzle',
+    rarity: 'common',
+    count: 1,
+    first_unlocked_at: '2026-11-08T17:44:33.798Z',
+    last_unlocked_at: '2026-11-08T17:44:33.798Z',
+    best_score_context: 15058,
+  },
 ]);
 
 export function getPuffinCardsCatalog({ game_id, gameId, rarity } = {}) {
@@ -1088,14 +1267,120 @@ export function getCardById(rawCardId, fallbackGameId = 'tubature') {
 }
 
 /**
- * Evaluates the MTG 4-Tier Rarity Drop (`common` 65%, `uncommon` 25%, `rare` 8.5%, `mythic` 1.5%)
- * and enforces the Anti-Farming Merit Gate so Rare/Mythic cards require appropriate difficulty or score.
+ * Resolves the Front Veo 3.1 Animation & Music policy for any card:
+ * - `common` / `uncommon` -> Static illustration (`hasFrontVideo: false`, `veoMode: 'none'`)
+ * - `rare` (🟡) -> SILENT Veo 3.1 animation (`hasFrontVideo: true`, `video_muted: true`, `veoMode: 'silent'`, `veoBadge: '🔇✨ Veo 3.1 Muta'`)
+ * - `mythic` (🟠) -> MUSICAL Veo 3.1 animation (`hasFrontVideo: true`, `video_muted: false`, `music_url: 'assets/cards/mythic-theme.mp3'`, `veoMode: 'musical'`, `veoBadge: '🎵🔥 Veo 3.1 + Musica'`)
+ */
+export function resolveCardFrontMedia(card = {}) {
+  const rarity = normalizeCardRarity(card?.rarity);
+  const gameId = String(card?.game_id || '').trim().toLowerCase();
+
+  if (rarity === 'rare') {
+    const defaultRareVideo =
+      gameId === 'tubature'
+        ? 'assets/cards/front/tubature_motorino.mp4'
+        : 'assets/cards/front/carchess3d_grandmaster_knight_fork.mp4';
+    return {
+      hasFrontVideo: true,
+      veoMode: 'silent',
+      video_url: card?.video_url || defaultRareVideo,
+      video_muted: true,
+      music_url: null,
+      veoBadge: '🔇✨ Veo 3.1 Muta',
+    };
+  }
+
+  if (rarity === 'mythic') {
+    let defaultMythicVideo = 'assets/cards/front/carchess3d_queen_h7_checkmate.mp4';
+    if (gameId === 'tubature') {
+      defaultMythicVideo = 'assets/cards/front/tubature_schmoogle.mp4';
+    } else if (gameId === 'puffin-snake') {
+      defaultMythicVideo = 'assets/cards/front/puffin_snake_golden_apple_wyrm.mp4';
+    } else if (gameId === 'smurfs-and-dragons' || gameId === 'family-mahjong-3d' || gameId === 'kids-jigsaw-puzzle') {
+      defaultMythicVideo = 'assets/cards/front/smurfs_emerald_dragon_lord.mp4';
+    }
+    return {
+      hasFrontVideo: true,
+      veoMode: 'musical',
+      video_url: card?.video_url || defaultMythicVideo,
+      video_muted: false,
+      music_url: card?.music_url || 'assets/cards/mythic-theme.mp3',
+      veoBadge: '🎵🔥 Veo 3.1 + Musica',
+    };
+  }
+
+  return {
+    hasFrontVideo: false,
+    veoMode: 'none',
+    video_url: null,
+    video_muted: true,
+    music_url: null,
+    veoBadge: null,
+  };
+}
+
+export const JACKPOT_MATCH_INTERVAL = 98;
+const PACK_COUNTER_STORAGE_KEY = 'puffin_pack_counters_v1';
+const _memoryPackCounters = new Map();
+
+function _readPackCountersMap() {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      const raw = localStorage.getItem(PACK_COUNTER_STORAGE_KEY);
+      if (raw) return JSON.parse(raw) || {};
+    }
+  } catch {}
+  return Object.fromEntries(_memoryPackCounters.entries());
+}
+
+function _writePackCountersMap(map) {
+  for (const [k, v] of Object.entries(map || {})) {
+    _memoryPackCounters.set(k, v);
+  }
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(PACK_COUNTER_STORAGE_KEY, JSON.stringify(map));
+    }
+  } catch {}
+}
+
+export function getGamePackCounter(playerId = 'guest', gameId = 'tubature') {
+  const key = `${String(playerId || 'guest').trim().toLowerCase()}__${String(gameId || 'tubature').trim().toLowerCase()}`;
+  const map = _readPackCountersMap();
+  return Math.max(0, Number(map[key]) || 0);
+}
+
+export function setGamePackCounter(playerId = 'guest', gameId = 'tubature', count = 0) {
+  const key = `${String(playerId || 'guest').trim().toLowerCase()}__${String(gameId || 'tubature').trim().toLowerCase()}`;
+  const map = _readPackCountersMap();
+  const cleanCount = Math.max(0, Math.floor(Number(count) || 0));
+  map[key] = cleanCount;
+  _writePackCountersMap(map);
+  return cleanCount;
+}
+
+export function incrementGamePackCounter(playerId = 'guest', gameId = 'tubature', step = 1) {
+  const prev = getGamePackCounter(playerId, gameId);
+  return setGamePackCounter(playerId, gameId, prev + Math.max(1, Math.floor(Number(step) || 1)));
+}
+
+/**
+ * Evaluates the MTG 4-Tier Rarity Drop (`common` 65%, `uncommon` 25%, `rare` 8.5%, `mythic` 1.5%),
+ * enforces the Anti-Farming Merit Gate, AND supports the 98th-Match Jackpot / Pity Guarantee:
+ * - In `strict98Mode: true` (or when simulating 97 Commons -> 98th Rare/Mythic), matches `1..97`
+ *   yield Common (`common`) cards from that game's pack, and Match #98 (`matchNumber % 98 === 0`)
+ *   guarantees a Rare (`rare`) or Mythic Rare (`mythic`) jackpot card of that game!
+ * - Even in normal RNG mode, every 98th match (`matchNumber > 0 && matchNumber % 98 === 0`) is a
+ *   guaranteed Rare / Mythic Rare Pity Jackpot!
  */
 export function rollPuffinCardDrop({
   game_id = 'tubature',
   score = 0,
   difficulty = '',
   extra = {},
+  matchNumber = null,
+  strict98Mode = false,
   rareScoreThreshold = 1500,
   mythicScoreThreshold = 3000,
   rng = Math.random,
@@ -1106,36 +1391,53 @@ export function rollPuffinCardDrop({
     .trim()
     .toLowerCase();
 
-  const r = Math.max(0, Math.min(0.999999, Number(rng())));
-  let rolledRarity = 'common';
-  if (r >= 0.985) {
-    rolledRarity = 'mythic';
-  } else if (r >= 0.9) {
-    rolledRarity = 'rare';
-  } else if (r >= 0.65) {
-    rolledRarity = 'uncommon';
-  }
+  const numMatch = matchNumber !== null && matchNumber !== undefined ? Number(matchNumber) : 0;
+  const isJackpot98 = numMatch > 0 && numMatch % JACKPOT_MATCH_INTERVAL === 0;
 
   const isHardDiff = /(hard|nightmare|difficile|turbo|b1_advanced|boss|expert|master|8x8)/i.test(diffStr);
   const isMedDiff =
     isHardDiff || /(medium|medio|normal|sr|ssr|6x6|7x7)/i.test(diffStr);
 
   const qualifiesForMythic =
+    isJackpot98 ||
     isHardDiff ||
     numScore >= mythicScoreThreshold ||
     Boolean(extra?.new_record || extra?.boss);
   const qualifiesForRare =
-    qualifiesForMythic || isMedDiff || numScore >= rareScoreThreshold;
+    isJackpot98 || qualifiesForMythic || isMedDiff || numScore >= rareScoreThreshold;
+
+  const r = Math.max(0, Math.min(0.999999, Number(rng())));
+  let rolledRarity = 'common';
+
+  if (isJackpot98) {
+    // 98th Match Jackpot! Guarantees Rare or Mythic Rare (Super Rara)!
+    const wantsMythic =
+      isHardDiff || numScore >= mythicScoreThreshold || r >= 0.45;
+    rolledRarity = wantsMythic ? 'mythic' : 'rare';
+  } else if (strict98Mode) {
+    // Matches 1..97 in strict 98-match mode: Common ("in 97 partite becchi solo la comune")
+    rolledRarity = 'common';
+  } else {
+    if (r >= 0.985) {
+      rolledRarity = 'mythic';
+    } else if (r >= 0.9) {
+      rolledRarity = 'rare';
+    } else if (r >= 0.65) {
+      rolledRarity = 'uncommon';
+    }
+  }
 
   let effectiveRarity = rolledRarity;
   let meritDowngraded = false;
 
-  if (rolledRarity === 'mythic' && !qualifiesForMythic) {
-    effectiveRarity = qualifiesForRare ? 'rare' : 'uncommon';
-    meritDowngraded = true;
-  } else if (rolledRarity === 'rare' && !qualifiesForRare) {
-    effectiveRarity = 'uncommon';
-    meritDowngraded = true;
+  if (!isJackpot98) {
+    if (rolledRarity === 'mythic' && !qualifiesForMythic) {
+      effectiveRarity = qualifiesForRare ? 'rare' : 'uncommon';
+      meritDowngraded = true;
+    } else if (rolledRarity === 'rare' && !qualifiesForRare) {
+      effectiveRarity = 'uncommon';
+      meritDowngraded = true;
+    }
   }
 
   let pool = getPuffinCardsCatalog({ game_id: cleanGame, rarity: effectiveRarity });
@@ -1155,7 +1457,91 @@ export function rollPuffinCardDrop({
     meritDowngraded,
     qualifiesForRare,
     qualifiesForMythic,
+    matchNumber: numMatch || null,
+    isJackpot98,
     card: chosenCard,
+  };
+}
+
+/**
+ * Generates a Game-Specific Booster Pack ("Pacco di `game_id`", e.g. `tubature` or `carchess3d`)
+ * containing `packSize` (default 3) cards from that game's catalog so the player can pick 1 card
+ * of their choice ("una carta a scelta di quel pacco") after finishing a match!
+ */
+export function rollGameBoosterPack({
+  game_id = 'tubature',
+  player_id = 'guest',
+  score = 0,
+  difficulty = '',
+  extra = {},
+  matchNumber = null,
+  packSize = 3,
+  strict98Mode = false,
+  autoIncrementCounter = false,
+  rng = Math.random,
+} = {}) {
+  const cleanGame = String(game_id || 'tubature').trim().toLowerCase();
+  const cleanPlayer = String(player_id || 'guest').trim().toLowerCase();
+  const effectiveMatchNumber =
+    matchNumber !== null && matchNumber !== undefined
+      ? Number(matchNumber)
+      : autoIncrementCounter
+      ? incrementGamePackCounter(cleanPlayer, cleanGame, 1)
+      : getGamePackCounter(cleanPlayer, cleanGame) || 1;
+
+  const isJackpot98 =
+    effectiveMatchNumber > 0 && effectiveMatchNumber % JACKPOT_MATCH_INTERVAL === 0;
+  const count = Math.max(1, Math.min(5, Number(packSize) || 3));
+  const choices = [];
+  const usedIds = new Set();
+
+  for (let i = 0; i < count; i += 1) {
+    // On the 98th match, Slot 0 is guaranteed Rare/Mythic, Slot 1 is Rare/Mythic, Slot 2 is Uncommon/Rare
+    const slotMatchNum = i === 0 || isJackpot98 ? effectiveMatchNumber : effectiveMatchNumber;
+    const drop = rollPuffinCardDrop({
+      game_id: cleanGame,
+      score,
+      difficulty,
+      extra,
+      matchNumber: slotMatchNum,
+      strict98Mode: strict98Mode && !isJackpot98,
+      rng,
+    });
+
+    let pickedCard = drop.card;
+    if (usedIds.has(pickedCard.card_id)) {
+      const sameRarityPool = getPuffinCardsCatalog({
+        game_id: cleanGame,
+        rarity: drop.effectiveRarity,
+      }).filter((c) => !usedIds.has(c.card_id));
+      const anyGamePool = getPuffinCardsCatalog({ game_id: cleanGame }).filter(
+        (c) => !usedIds.has(c.card_id)
+      );
+      if (sameRarityPool.length > 0) {
+        pickedCard =
+          sameRarityPool[Math.floor(Number(rng()) * sameRarityPool.length)] || pickedCard;
+      } else if (anyGamePool.length > 0 && !strict98Mode && !isJackpot98) {
+        pickedCard = anyGamePool[Math.floor(Number(rng()) * anyGamePool.length)] || pickedCard;
+      }
+    }
+    usedIds.add(pickedCard.card_id);
+    choices.push({
+      slot: i + 1,
+      ...drop,
+      card: pickedCard,
+      effectiveRarity: pickedCard.rarity,
+    });
+  }
+
+  return {
+    game_id: cleanGame,
+    player_id: cleanPlayer,
+    matchNumber: effectiveMatchNumber,
+    matchesUntilJackpot98: isJackpot98
+      ? 0
+      : JACKPOT_MATCH_INTERVAL - (effectiveMatchNumber % JACKPOT_MATCH_INTERVAL),
+    isJackpot98,
+    choices,
   };
 }
 
@@ -1677,6 +2063,44 @@ export function playCardBackExplosion({ force = false } = {}) {
   } catch {}
 }
 
+/**
+ * Plays the Mythic Rare soundtrack (`assets/cards/mythic-theme.mp3` — Grand Piano + Medieval Choir & Brass)
+ * when a Mythic Rare (`🟠`) card's Veo 3.1 animation plays!
+ */
+export function playMythicCardMusic(musicUrl = 'assets/cards/mythic-theme.mp3', { force = false } = {}) {
+  if (typeof window === 'undefined') return;
+  const now = Date.now();
+  if (!force && playMythicCardMusic._lastAt && now - playMythicCardMusic._lastAt < 1200) {
+    return;
+  }
+  playMythicCardMusic._lastAt = now;
+
+  if (typeof Audio !== 'undefined' && musicUrl) {
+    try {
+      if (!playMythicCardMusic._audio || playMythicCardMusic._src !== musicUrl) {
+        playMythicCardMusic._audio = new Audio(musicUrl);
+        playMythicCardMusic._src = musicUrl;
+      }
+      const audio = playMythicCardMusic._audio;
+      audio.currentTime = 0;
+      audio.volume = 0.85;
+      audio.play().catch(() => {});
+      return;
+    } catch {}
+  }
+
+  // Web Audio API fallback if Audio playback is restricted
+  playCardAudioOrFanfare({ rarity: 'mythic' });
+}
+
+export function stopMythicCardMusic() {
+  try {
+    if (playMythicCardMusic._audio) {
+      playMythicCardMusic._audio.pause();
+    }
+  } catch {}
+}
+
 export const CARDS_CSS = `
 :host {
   display: block;
@@ -1885,6 +2309,12 @@ export const CARDS_CSS = `
   transition: transform 0.24s ease;
 }
 
+.mtg-art-img[src*="assets/cards/front/"],
+.mtg-art-img[src*="assets/ring/"] {
+  object-fit: cover;
+  padding: 0;
+}
+
 .mtg-card-scene:hover .mtg-art-img {
   transform: scale(1.06);
 }
@@ -1892,6 +2322,45 @@ export const CARDS_CSS = `
 .mtg-art-fallback {
   font-size: 3.1rem;
   filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
+}
+
+.mtg-front-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mtg-art-box.front-video-playing .mtg-front-video {
+  opacity: 1;
+}
+
+.mtg-veo-front-badge {
+  position: absolute;
+  bottom: 5px;
+  right: 6px;
+  z-index: 4;
+  background: rgba(9, 13, 24, 0.88);
+  color: #fde047;
+  border: 1px solid rgba(250, 204, 21, 0.65);
+  border-radius: 999px;
+  font-size: 0.56rem;
+  font-weight: 900;
+  padding: 0.1rem 0.42rem;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.mtg-card-scene[data-rarity="mythic"] .mtg-veo-front-badge {
+  color: #ffedd5;
+  background: rgba(154, 52, 18, 0.92);
+  border-color: #fb923c;
+  box-shadow: 0 0 10px rgba(255, 109, 0, 0.6);
 }
 
 .mtg-flip-mini-btn,
@@ -2067,10 +2536,13 @@ export const CARDS_CSS = `
 }
 `;
 
-export function attachCardBackHoverVideo(containerEl) {
+export function attachCardBackHoverVideo(containerEl, { isSoundEnabledFn = () => false } = {}) {
   if (!containerEl) return;
   containerEl.querySelectorAll('.mtg-back').forEach((backEl) => {
     const startVid = () => {
+      if (isSoundEnabledFn()) {
+        playCardBackExplosion();
+      }
       const vid = backEl.querySelector('.mtg-back-video');
       if (!vid || vid.dataset.failed === '1') return;
       if (!vid.src && vid.dataset.src) {
@@ -2104,6 +2576,80 @@ export function attachCardBackHoverVideo(containerEl) {
   });
 }
 
+/**
+ * Attaches Veo 3.1 Front Animation playback on `.mtg-art-box[data-has-front-video="1"]`:
+ * - Rare (`🟡` `data-veo-mode="silent"`): Plays Veo 3.1 animation SILENTLY (`vid.muted = true`)
+ * - Mythic (`🟠` `data-veo-mode="musical"`): Plays Veo 3.1 animation WITH MUSIC (`vid.muted = false` + `playMythicCardMusic`)
+ */
+export function attachCardFrontHoverVideo(
+  containerEl,
+  { isSoundEnabledFn = () => true, autoPlayAll = false } = {}
+) {
+  if (!containerEl) return;
+  containerEl.querySelectorAll('.mtg-art-box[data-has-front-video="1"]').forEach((artBox) => {
+    const veoMode = artBox.getAttribute('data-veo-mode') || 'none';
+    const musicUrl = artBox.getAttribute('data-music-url') || 'assets/cards/mythic-theme.mp3';
+
+    const startFrontVid = () => {
+      const vid = artBox.querySelector('.mtg-front-video');
+      if (!vid || vid.dataset.failed === '1') return;
+      const isMythicMusical = veoMode === 'musical';
+      const allowAudio = Boolean(isMythicMusical && isSoundEnabledFn());
+
+      // Enforce Rare = strictly silent (muted = true); Mythic = with music when sound is enabled!
+      vid.muted = !allowAudio;
+      if (allowAudio) {
+        playMythicCardMusic(musicUrl);
+      }
+
+      if (!vid.src && vid.dataset.src) {
+        vid.src = vid.dataset.src;
+        vid.addEventListener(
+          'error',
+          () => {
+            vid.dataset.failed = '1';
+            artBox.classList.remove('front-video-playing');
+          },
+          { once: true }
+        );
+        vid.addEventListener('playing', () => {
+          artBox.classList.add('front-video-playing');
+        });
+      }
+      const p = vid.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          // If browser blocks unmuted autoplay on hover, fall back to muted video + WebAudio/Audio track
+          vid.muted = true;
+          const p2 = vid.play();
+          if (p2 && typeof p2.catch === 'function') p2.catch(() => {});
+        });
+      }
+    };
+
+    const stopFrontVid = () => {
+      if (autoPlayAll) return;
+      const vid = artBox.querySelector('.mtg-front-video');
+      if (!vid) return;
+      artBox.classList.remove('front-video-playing');
+      try {
+        vid.pause();
+      } catch {}
+      if (veoMode === 'musical') {
+        stopMythicCardMusic();
+      }
+    };
+
+    artBox.addEventListener('mouseenter', startFrontVid);
+    artBox.addEventListener('mouseleave', stopFrontVid);
+    artBox.addEventListener('touchstart', startFrontVid, { passive: true });
+
+    if (autoPlayAll) {
+      startFrontVid();
+    }
+  });
+}
+
 export function createPuffinCardsElementClass({
   BaseElementClass,
   getPuffinLoginApi,
@@ -2133,6 +2679,13 @@ export function createPuffinCardsElementClass({
       this.selectedBackImage = PUFFIN_CARD_BACK.image_url;
       this.flippedCardIds = new Set();
       this.inspectedCardId = null;
+      this.backSoundEnabled = true;
+      try {
+        if (typeof localStorage !== 'undefined') {
+          const savedSfx = localStorage.getItem('puffin_card_back_sfx_v1');
+          if (savedSfx === '0') this.backSoundEnabled = false;
+        }
+      } catch {}
 
       this._onUpdate = () => this.render();
     }
@@ -2213,6 +2766,7 @@ export function createPuffinCardsElementClass({
           const ptLabel = card.stats
             ? `⚔️${card.stats.atk}/🛡️${card.stats.def}`
             : `#${card.number} • ${rMeta.probabilityPct}`;
+          const frontMedia = resolveCardFrontMedia(card);
 
           return `
             <div class="mtg-card-scene ${isFlipped ? 'is-flipped' : ''} ${!isOwned ? 'is-locked' : ''} ${this.spoilerPreview ? 'spoiler-on' : ''}" data-card-id="${card.card_id}" data-rarity="${card.rarity}">
@@ -2223,7 +2777,7 @@ export function createPuffinCardsElementClass({
                     <span class="mtg-title">${card.emoji} ${card.title}</span>
                     <span class="mtg-game-pill">${card.game_id}</span>
                   </div>
-                  <div class="mtg-art-box" data-inspect-card="${card.card_id}">
+                  <div class="mtg-art-box" data-inspect-card="${card.card_id}" data-has-front-video="${frontMedia.hasFrontVideo ? '1' : '0'}" data-veo-mode="${frontMedia.veoMode}" data-music-url="${frontMedia.music_url || ''}">
                     ${
                       card.audio_url
                         ? `<button type="button" class="mtg-audio-mini-btn" data-play-audio="${card.card_id}" title="Ascolta effetto sonoro originale!">🔊 Audio</button>`
@@ -2232,6 +2786,11 @@ export function createPuffinCardsElementClass({
                     <button type="button" class="mtg-flip-mini-btn" data-flip-card="${card.card_id}" title="Gira sul Retro Puffin (Veo 3.1)">🔄 Retro</button>
                     <img class="mtg-art-img" src="${card.image_url}" alt="${card.title}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
                     <div class="mtg-art-fallback" style="display:none;">${card.emoji}</div>
+                    ${
+                      frontMedia.hasFrontVideo
+                        ? `<video class="mtg-front-video" data-src="${frontMedia.video_url}" ${frontMedia.video_muted ? 'muted' : ''} loop playsinline preload="none"></video><span class="mtg-veo-front-badge">${frontMedia.veoBadge}</span>`
+                        : ''
+                    }
                   </div>
                   <div class="mtg-type-bar">
                     <span>${card.category}</span>
@@ -2264,6 +2823,7 @@ export function createPuffinCardsElementClass({
             const rMeta = MTG_RARITY_INFO[inspectedCard.rarity] || MTG_RARITY_INFO.common;
             const own = ownershipMap[inspectedCard.card_id] || { totalCount: 0, byPlayer: {} };
             const isFlipped = this.flippedCardIds.has(inspectedCard.card_id);
+            const inspectedMedia = resolveCardFrontMedia(inspectedCard);
             return `
               <div class="binder-modal-backdrop" data-close-modal="1">
                 <div class="binder-modal-box" onclick="event.stopPropagation()">
@@ -2275,8 +2835,13 @@ export function createPuffinCardsElementClass({
                           <span class="mtg-title">${inspectedCard.emoji} ${inspectedCard.title}</span>
                           <span class="mtg-game-pill">${inspectedCard.game_id}</span>
                         </div>
-                        <div class="mtg-art-box">
+                        <div class="mtg-art-box" data-has-front-video="${inspectedMedia.hasFrontVideo ? '1' : '0'}" data-veo-mode="${inspectedMedia.veoMode}" data-music-url="${inspectedMedia.music_url || ''}">
                           <img class="mtg-art-img" src="${inspectedCard.image_url}" alt="${inspectedCard.title}" />
+                          ${
+                            inspectedMedia.hasFrontVideo
+                              ? `<video class="mtg-front-video" data-src="${inspectedMedia.video_url}" ${inspectedMedia.video_muted ? 'muted' : ''} loop playsinline preload="none"></video><span class="mtg-veo-front-badge">${inspectedMedia.veoBadge}</span>`
+                              : ''
+                          }
                         </div>
                         <div class="mtg-type-bar">
                           <span>${inspectedCard.category}</span>
@@ -2370,6 +2935,9 @@ export function createPuffinCardsElementClass({
             <button type="button" class="binder-btn ${this.showAllBacks ? 'active' : ''}" data-toggle-backs="1">
               🔄 ${this.showAllBacks ? 'Mostra Fronte Carte' : 'Gira Tutte sul Retro Puffin (Veo 3.1)'}
             </button>
+            <button type="button" class="binder-btn ${this.backSoundEnabled ? 'active' : ''}" data-toggle-back-sfx="1" title="Attiva/Disattiva il suono opzionale (Esplosione Medieval-Futuristica & Grand Piano) sul Retro Carta">
+              ${this.backSoundEnabled ? '🔊 Suono Retro: ON (⚔️🎹🚀)' : '🔇 Suono Retro: OFF'}
+            </button>
           </div>
           <span class="binder-stats-pill">
             🃏 Sbloccate: ${ownedCount} / ${allCards.length} (${Math.round((ownedCount / Math.max(1, allCards.length)) * 100)}%)
@@ -2398,6 +2966,25 @@ export function createPuffinCardsElementClass({
       if (toggleBacksBtn) {
         toggleBacksBtn.addEventListener('click', () => {
           this.showAllBacks = !this.showAllBacks;
+          if (this.showAllBacks && this.backSoundEnabled) {
+            playCardBackExplosion({ force: true });
+          }
+          this.render();
+        });
+      }
+
+      const toggleBackSfxBtn = this.$root.querySelector('[data-toggle-back-sfx]');
+      if (toggleBackSfxBtn) {
+        toggleBackSfxBtn.addEventListener('click', () => {
+          this.backSoundEnabled = !this.backSoundEnabled;
+          try {
+            if (typeof localStorage !== 'undefined') {
+              localStorage.setItem('puffin_card_back_sfx_v1', this.backSoundEnabled ? '1' : '0');
+            }
+          } catch {}
+          if (this.backSoundEnabled) {
+            playCardBackExplosion({ force: true });
+          }
           this.render();
         });
       }
@@ -2406,8 +2993,14 @@ export function createPuffinCardsElementClass({
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           const cid = btn.getAttribute('data-flip-card');
-          if (this.flippedCardIds.has(cid)) this.flippedCardIds.delete(cid);
-          else this.flippedCardIds.add(cid);
+          if (this.flippedCardIds.has(cid)) {
+            this.flippedCardIds.delete(cid);
+          } else {
+            this.flippedCardIds.add(cid);
+            if (this.backSoundEnabled) {
+              playCardBackExplosion({ force: true });
+            }
+          }
           this.render();
         });
       });
@@ -2455,60 +3048,232 @@ export function createPuffinCardsElementClass({
         });
       });
 
-      attachCardBackHoverVideo(this.$root);
+      attachCardBackHoverVideo(this.$root, {
+        isSoundEnabledFn: () => Boolean(this.backSoundEnabled),
+      });
+      attachCardFrontHoverVideo(this.$root, {
+        isSoundEnabledFn: () => Boolean(this.backSoundEnabled),
+        autoPlayAll: Boolean(this.inspectedCardId),
+      });
     }
   };
 }
 
 /**
- * Displays a celebratory MTG 3D Flip Card Reveal Toast when a player unlocks a card!
- * Starts face-down on the Veo 3.1 Puffin Card Back and flips 180 degrees to reveal the front face.
+ * Promotes a `popover="manual"` host to the topmost slot of the browser's HTML5 Top Layer
+ * so it ALWAYS renders ABOVE any `<dialog open>` (like Hall of Fame `.showModal()`) and ABOVE `dialog::backdrop`!
  */
-export function showPuffinCardRevealToast({ card, ownership, isNew = true, meritDowngraded = false } = {}) {
+function promoteHostToTopLayer(host) {
+  if (!host || typeof host.showPopover !== 'function') return;
+  try {
+    if (!host.hasAttribute('popover')) {
+      host.setAttribute('popover', 'manual');
+    }
+    if (host.matches(':popover-open')) {
+      host.hidePopover();
+    }
+    host.showPopover();
+  } catch {}
+}
+
+/**
+ * Displays a celebratory MTG 3D Flip Card Reveal Spotlight when a player unlocks a card!
+ * Renders in the HTML5 Top Layer (`popover="manual"`) ABOVE any `<dialog>` (e.g. Hall of Fame modal),
+ * starting center-stage as a large Hero Card Reveal and allowing the user to dock it crisp & unblurred
+ * right beside the Hall of Fame (`📌 Affianca alla Classifica`) or close it (`✨ Riscatta & Chiudi`).
+ */
+export function showPuffinCardRevealToast({
+  card,
+  ownership,
+  isNew = true,
+  meritDowngraded = false,
+  startDocked = false,
+} = {}) {
   if (typeof document === 'undefined' || !document.body || !card) return;
   const existing = document.getElementById('puffin-card-reveal-toast');
   if (existing) existing.remove();
 
   const rMeta = MTG_RARITY_INFO[card.rarity] || MTG_RARITY_INFO.common;
+  const frontMedia = resolveCardFrontMedia(card);
   const host = document.createElement('div');
   host.id = 'puffin-card-reveal-toast';
+  host.setAttribute('popover', 'manual');
+  host.style.cssText =
+    'position:fixed;inset:0;width:100vw;height:100vh;margin:0;padding:0;border:none;background:transparent;overflow:visible;pointer-events:none;z-index:2147483645;';
   const shadow = host.attachShadow({ mode: 'open' });
 
   const style = document.createElement('style');
   style.textContent =
     CARDS_CSS +
     `
-    .reveal-toast-wrap {
+    :host {
       position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 100000;
-      width: 268px;
-      background: rgba(11, 15, 29, 0.96);
-      border: 2px solid ${rMeta.borderHex};
-      border-radius: 1.15rem;
-      padding: 0.8rem;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.88), 0 0 28px ${rMeta.borderHex}66;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
+      pointer-events: none;
+      z-index: 2147483645;
+    }
+    .reveal-stage-backdrop {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: radial-gradient(circle at center, ${rMeta.borderHex}33 0%, rgba(4, 7, 16, 0.82) 70%);
+      backdrop-filter: blur(4px);
+      pointer-events: auto;
+      transition: all 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-stage-backdrop.is-docked {
+      background: transparent;
+      backdrop-filter: none;
+      pointer-events: none;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 1.15rem;
+    }
+    .reveal-toast-wrap {
+      position: relative;
+      pointer-events: auto;
+      width: min(92vw, 370px);
+      background: linear-gradient(165deg, rgba(17, 24, 46, 0.99) 0%, rgba(8, 11, 24, 0.99) 100%);
+      border: 2.5px solid ${rMeta.borderHex};
+      border-radius: 1.35rem;
+      padding: 1rem 1.05rem;
+      box-shadow:
+        0 28px 75px rgba(0, 0, 0, 0.95),
+        0 0 48px ${rMeta.borderHex}88,
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
       color: #f8fafc;
       font-family: 'Nunito', system-ui, sans-serif;
-      animation: puffinToastIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: puffinHeroIn 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s ease, box-shadow 0.35s ease;
     }
-    @keyframes puffinToastIn {
-      from { transform: translateY(24px) scale(0.92); opacity: 0; }
+    .reveal-stage-backdrop.is-docked .reveal-toast-wrap {
+      width: min(88vw, 316px);
+      padding: 0.85rem 0.9rem;
+      box-shadow:
+        0 22px 55px rgba(0, 0, 0, 0.95),
+        0 0 34px ${rMeta.borderHex}77;
+    }
+    .reveal-toast-wrap .mtg-card-scene {
+      height: 430px;
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-stage-backdrop.is-docked .reveal-toast-wrap .mtg-card-scene {
+      height: 375px;
+    }
+    .reveal-toast-wrap .mtg-title {
+      font-size: 0.92rem;
+    }
+    .reveal-toast-wrap .mtg-art-box {
+      min-height: 195px;
+    }
+    .reveal-stage-backdrop.is-docked .reveal-toast-wrap .mtg-art-box {
+      min-height: 162px;
+    }
+    .reveal-toast-wrap .mtg-lore-box {
+      font-size: 0.78rem;
+      line-height: 1.35;
+      -webkit-line-clamp: 3;
+    }
+    .reveal-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+    }
+    .reveal-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 2px 10px rgba(250, 204, 21, 0.45);
+      letter-spacing: 0.02em;
+    }
+    .reveal-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .reveal-icon-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e2e8f0;
+      border-radius: 0.55rem;
+      padding: 0.24rem 0.52rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .reveal-icon-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+    .reveal-cta-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+    .reveal-cta-btn {
+      flex: 1;
+      border-radius: 0.75rem;
+      padding: 0.55rem 0.7rem;
+      font-size: 0.78rem;
+      font-weight: 900;
+      cursor: pointer;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+    .reveal-cta-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+    .reveal-cta-btn.primary {
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+      color: #0f172a;
+      border-color: #fef08a;
+      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.35);
+    }
+    .reveal-cta-btn.secondary {
+      background: rgba(30, 41, 59, 0.9);
+      color: #e2e8f0;
+    }
+    @keyframes puffinHeroIn {
+      from { transform: translateY(22px) scale(0.88); opacity: 0; }
       to { transform: translateY(0) scale(1); opacity: 1; }
     }
   `;
   shadow.append(style);
 
   const count = ownership?.count || 1;
+  const ptLabel = card.stats ? `⚔️${card.stats.atk}/🛡️${card.stats.def} • #${card.number}` : `#${card.number}`;
+  const stage = document.createElement('div');
+  stage.className = `reveal-stage-backdrop${startDocked ? ' is-docked' : ''}`;
+  stage.id = 'reveal-stage-backdrop';
+
   const box = document.createElement('div');
   box.className = 'reveal-toast-wrap';
   box.innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.45rem;">
-      <span style="font-size:0.74rem;font-weight:900;color:#fde047;">
-        ${isNew ? '✨ NUOVA CARTA SBLOCCATA!' : `🃏 CARTA DOPPIONE (x${count})!`}
+    <div class="reveal-header-bar">
+      <span class="reveal-badge-pill">
+        ${isNew ? '✨ NUOVA CARTA MAGIC SBLOCCATA!' : `🃏 CARTA DOPPIONE (x${count})!`}
       </span>
-      <button type="button" id="close-toast" style="background:none;border:none;color:#94a3b8;cursor:pointer;font-weight:900;">✖</button>
+      <div class="reveal-top-actions">
+        <button type="button" class="reveal-icon-btn" id="open-album-toast-btn" title="Apri il tuo Album delle Carte Magic collezionate!">🃏 Album</button>
+        <button type="button" class="reveal-icon-btn" id="flip-toast-card" title="Gira Fronte / Retro Puffin">🔄 Gira</button>
+        <button type="button" class="reveal-icon-btn" id="close-toast" title="Chiudi">✖</button>
+      </div>
     </div>
     <div class="mtg-card-scene is-flipped spoiler-on" id="reveal-scene" data-rarity="${card.rarity}">
       <div class="mtg-card-flipper">
@@ -2518,8 +3283,14 @@ export function showPuffinCardRevealToast({ card, ownership, isNew = true, merit
             <span class="mtg-title">${card.emoji} ${card.title}</span>
             <span class="mtg-game-pill">${card.game_id}</span>
           </div>
-          <div class="mtg-art-box">
-            <img class="mtg-art-img" src="${card.image_url}" alt="${card.title}" />
+          <div class="mtg-art-box" data-has-front-video="${frontMedia.hasFrontVideo ? '1' : '0'}" data-veo-mode="${frontMedia.veoMode}" data-music-url="${frontMedia.music_url || ''}">
+            <img class="mtg-art-img" src="${card.image_url}" alt="${card.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <div class="mtg-art-fallback" style="display:none;">${card.emoji}</div>
+            ${
+              frontMedia.hasFrontVideo
+                ? `<video class="mtg-front-video" data-src="${frontMedia.video_url}" ${frontMedia.video_muted ? 'muted' : ''} loop playsinline preload="none"></video><span class="mtg-veo-front-badge">${frontMedia.veoBadge}</span>`
+                : ''
+            }
           </div>
           <div class="mtg-type-bar">
             <span>${card.category}</span>
@@ -2528,7 +3299,7 @@ export function showPuffinCardRevealToast({ card, ownership, isNew = true, merit
           <div class="mtg-lore-box">${card.description}</div>
           <div class="mtg-footer">
             <span>Copie: x${count}</span>
-            <span class="mtg-pt-box">#${card.number}</span>
+            <span class="mtg-pt-box">${ptLabel}</span>
           </div>
         </div>
         <div class="mtg-face mtg-back">
@@ -2539,23 +3310,301 @@ export function showPuffinCardRevealToast({ card, ownership, isNew = true, merit
     </div>
     ${
       meritDowngraded
-        ? `<div style="margin-top:0.4rem;font-size:0.65rem;color:#cbd5e1;">🛡️ Merit Gate: gioca a difficoltà Media/Difficile per sbloccare Rare/Mythic!</div>`
+        ? `<div style="margin-top:0.45rem;font-size:0.68rem;color:#cbd5e1;">🛡️ Merit Gate: gioca a difficoltà Media/Difficile per sbloccare Rare/Mythic!</div>`
         : ''
     }
+    <div class="reveal-cta-row">
+      <button type="button" class="reveal-cta-btn secondary" id="dock-toast-btn">
+        ${startDocked ? '🔍 Ingrandisci al Centro' : '📌 Affianca alla Classifica'}
+      </button>
+      <button type="button" class="reveal-cta-btn primary" id="claim-toast-btn">
+        ✨ Riscatta Carta!
+      </button>
+    </div>
   `;
-  shadow.append(box);
+  stage.appendChild(box);
+  shadow.append(stage);
   document.body.appendChild(host);
+
+  // Promote immediately + re-promote after any <dialog>.showModal() (e.g. Hall of Fame on Game Over!)
+  promoteHostToTopLayer(host);
+  const repromoteTimers = [80, 260, 650, 1200].map((ms) =>
+    setTimeout(() => {
+      if (host.isConnected) promoteHostToTopLayer(host);
+    }, ms)
+  );
 
   playCardAudioOrFanfare(card);
   attachCardBackHoverVideo(box);
+  attachCardFrontHoverVideo(box, { autoPlayAll: true });
 
   setTimeout(() => {
     const scene = box.querySelector('#reveal-scene');
     if (scene) scene.classList.remove('is-flipped');
   }, 420);
 
-  box.querySelector('#close-toast')?.addEventListener('click', () => host.remove());
+  const sceneEl = box.querySelector('#reveal-scene');
+  box.querySelector('#flip-toast-card')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sceneEl?.classList.toggle('is-flipped');
+  });
+  sceneEl?.addEventListener('click', () => {
+    sceneEl.classList.toggle('is-flipped');
+  });
+
+  const dockBtn = box.querySelector('#dock-toast-btn');
+  const toggleDockMode = () => {
+    const nowDocked = stage.classList.toggle('is-docked');
+    if (dockBtn) {
+      dockBtn.textContent = nowDocked ? '🔍 Ingrandisci al Centro' : '📌 Affianca alla Classifica';
+    }
+  };
+  dockBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleDockMode();
+  });
+
+  // Clicking on the dark backdrop outside the card docks it beside the Hall of Fame so you can see both!
+  stage.addEventListener('click', (e) => {
+    if (e.target === stage && !stage.classList.contains('is-docked')) {
+      toggleDockMode();
+    }
+  });
+
+  const cleanupAndClose = () => {
+    repromoteTimers.forEach((t) => clearTimeout(t));
+    stopMythicCardMusic();
+    try {
+      if (typeof host.hidePopover === 'function' && host.matches(':popover-open')) {
+        host.hidePopover();
+      }
+    } catch {}
+    host.remove();
+  };
+
+  box.querySelector('#close-toast')?.addEventListener('click', cleanupAndClose);
+  box.querySelector('#claim-toast-btn')?.addEventListener('click', cleanupAndClose);
+  box.querySelector('#open-album-toast-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    cleanupAndClose();
+    if (typeof window !== 'undefined' && window.PuffinLogin && typeof window.PuffinLogin.openCards === 'function') {
+      window.PuffinLogin.openCards({ gameId: card.game_id });
+    } else if (typeof window !== 'undefined') {
+      window.open('./cards.html', '_blank', 'noopener');
+    }
+  });
+
+  // After 9s in center Hero mode, gently dock beside the Hall of Fame instead of disappearing abruptly!
   setTimeout(() => {
-    if (host.isConnected) host.remove();
-  }, 8500);
+    if (host.isConnected && !stage.classList.contains('is-docked')) {
+      stage.classList.add('is-docked');
+      if (dockBtn) dockBtn.textContent = '🔍 Ingrandisci al Centro';
+    }
+  }, 9000);
+}
+
+/**
+ * Displays an interactive 3-Card Game Booster Pack Draft Modal ("Scegli 1 Carta dal Pacco di `<game_id>`!")
+ * when a match finishes or when opening a game booster pack.
+ */
+export function showPuffinBoosterDraftModal({
+  packResult,
+  onPick = () => {},
+} = {}) {
+  if (typeof document === 'undefined' || !document.body || !packResult) return null;
+  const existing = document.getElementById('puffin-booster-draft-modal');
+  if (existing) existing.remove();
+
+  const choices = Array.isArray(packResult.choices) ? packResult.choices : [];
+  if (choices.length === 0) return null;
+
+  const isJackpot98 = Boolean(packResult.isJackpot98);
+  const host = document.createElement('div');
+  host.id = 'puffin-booster-draft-modal';
+  host.setAttribute('popover', 'manual');
+  host.style.cssText =
+    'position:fixed;inset:0;width:100vw;height:100vh;margin:0;padding:0;border:none;background:transparent;overflow:visible;z-index:2147483646;';
+  const shadow = host.attachShadow({ mode: 'open' });
+
+  const style = document.createElement('style');
+  style.textContent =
+    CARDS_CSS +
+    `
+    .draft-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100001;
+      background: rgba(5, 8, 18, 0.9);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      font-family: 'Nunito', system-ui, sans-serif;
+      color: #f8fafc;
+    }
+    .draft-box {
+      background: linear-gradient(160deg, #161d36 0%, #090d1b 100%);
+      border: 2.5px solid ${isJackpot98 ? '#ff6d00' : '#facc15'};
+      border-radius: 1.4rem;
+      max-width: 880px;
+      width: 100%;
+      padding: 1.25rem;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.92), 0 0 38px ${isJackpot98 ? 'rgba(255, 109, 0, 0.55)' : 'rgba(250, 204, 21, 0.35)'};
+    }
+    .draft-cards-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .draft-slot {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .draft-pick-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ea580c, #d97706);
+      color: #fff;
+      border: 1.5px solid #fde047;
+      border-radius: 0.75rem;
+      padding: 0.55rem 0.8rem;
+      font-weight: 900;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .draft-pick-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.6);
+    }
+  `;
+  shadow.append(style);
+
+  const slotsHtml = choices
+    .map((choice, idx) => {
+      const card = choice.card;
+      const rMeta = MTG_RARITY_INFO[card.rarity] || MTG_RARITY_INFO.common;
+      const frontMedia = resolveCardFrontMedia(card);
+      const ptLabel = card.stats
+        ? `⚔️${card.stats.atk}/🛡️${card.stats.def}`
+        : `#${card.number} • ${rMeta.probabilityPct}`;
+      return `
+        <div class="draft-slot">
+          <div class="mtg-card-scene is-flipped spoiler-on" data-draft-idx="${idx}" data-rarity="${card.rarity}">
+            <div class="mtg-card-flipper">
+              <div class="mtg-face mtg-front">
+                <div class="mtg-holo-glare"></div>
+                <div class="mtg-header">
+                  <span class="mtg-title">${card.emoji} ${card.title}</span>
+                  <span class="mtg-game-pill">${card.game_id}</span>
+                </div>
+                <div class="mtg-art-box" data-has-front-video="${frontMedia.hasFrontVideo ? '1' : '0'}" data-veo-mode="${frontMedia.veoMode}" data-music-url="${frontMedia.music_url || ''}">
+                  <img class="mtg-art-img" src="${card.image_url}" alt="${card.title}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+                  <div class="mtg-art-fallback" style="display:none;">${card.emoji}</div>
+                  ${
+                    frontMedia.hasFrontVideo
+                      ? `<video class="mtg-front-video" data-src="${frontMedia.video_url}" ${frontMedia.video_muted ? 'muted' : ''} loop playsinline preload="none"></video><span class="mtg-veo-front-badge">${frontMedia.veoBadge}</span>`
+                      : ''
+                  }
+                </div>
+                <div class="mtg-type-bar">
+                  <span>${card.category}</span>
+                  <span>${rMeta.gem} ${rMeta.labelIt}</span>
+                </div>
+                <div class="mtg-lore-box">${card.description}</div>
+                <div class="mtg-footer">
+                  <span>Opzione #${idx + 1}</span>
+                  <span class="mtg-pt-box">${ptLabel}</span>
+                </div>
+              </div>
+              <div class="mtg-face mtg-back">
+                <img class="mtg-back-img" src="${PUFFIN_CARD_BACK.image_url}" alt="Puffin Card Back" />
+                <video class="mtg-back-video" data-src="${PUFFIN_CARD_BACK.video_url}" muted loop playsinline preload="none"></video>
+                <span class="mtg-back-badge">✨ Pacco ${packResult.game_id} #${idx + 1}</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="draft-pick-btn" data-pick-idx="${idx}">
+            ✨ Scegli "${card.title}" (${rMeta.gem} ${rMeta.labelIt})
+          </button>
+        </div>
+      `;
+    })
+    .join('');
+
+  const wrap = document.createElement('div');
+  wrap.className = 'draft-backdrop';
+  wrap.innerHTML = `
+    <div class="draft-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;">
+        <div>
+          <div style="font-size:0.76rem;font-weight:900;color:${isJackpot98 ? '#fb923c' : '#fde047'};text-transform:uppercase;letter-spacing:0.06em;">
+            ${
+              isJackpot98
+                ? `🔥🎉 COLPO GOBBO DELLA ${packResult.matchNumber}ª PARTITA! RARA / SUPER RARA SBLOCCATA!`
+                : `🎁 Pacco Fine Partita (${packResult.game_id}) • Partita #${packResult.matchNumber} (Mancano ${packResult.matchesUntilJackpot98} partite al Jackpot della 98ª!)`
+            }
+          </div>
+          <h2 style="margin:0.25rem 0 0.2rem;font-size:1.3rem;">
+            🃏 Scegli 1 Carta dal Pacco di <code style="color:#fde047;">${packResult.game_id}</code>!
+          </h2>
+          <p style="margin:0;font-size:0.84rem;color:#cbd5e1;">
+            Ogni partita completata ti apre un pacchetto di <b>${packResult.game_id}</b>: nelle prime 97 partite trovi soprattutto Comuni (doppioni!), ma alla <b>98ª partita</b> scatta il Colpo Gobbo Rara / Super Rara Mitica!
+          </p>
+        </div>
+        <button type="button" id="close-draft" style="background:none;border:none;color:#94a3b8;font-size:1.2rem;cursor:pointer;font-weight:900;">✖</button>
+      </div>
+      <div class="draft-cards-row">
+        ${slotsHtml}
+      </div>
+    </div>
+  `;
+  shadow.append(wrap);
+  document.body.appendChild(host);
+  promoteHostToTopLayer(host);
+  [80, 260, 650].forEach((ms) =>
+    setTimeout(() => {
+      if (host.isConnected) promoteHostToTopLayer(host);
+    }, ms)
+  );
+
+  if (isJackpot98) {
+    playCardBackExplosion({ force: true });
+  } else {
+    playCardAudioOrFanfare(choices[0].card);
+  }
+  attachCardBackHoverVideo(wrap);
+  attachCardFrontHoverVideo(wrap, { autoPlayAll: isJackpot98 });
+
+  // Flip all 3 cards face-up with a staggered cascade
+  choices.forEach((_, idx) => {
+    setTimeout(() => {
+      const scene = wrap.querySelector(`[data-draft-idx="${idx}"]`);
+      if (scene) scene.classList.remove('is-flipped');
+    }, 340 + idx * 180);
+  });
+
+  const closeDraft = () => {
+    stopMythicCardMusic();
+    try {
+      if (typeof host.hidePopover === 'function' && host.matches(':popover-open')) {
+        host.hidePopover();
+      }
+    } catch {}
+    host.remove();
+  };
+
+  wrap.querySelectorAll('[data-pick-idx]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.getAttribute('data-pick-idx')) || 0;
+      const picked = choices[idx] || choices[0];
+      closeDraft();
+      onPick(picked);
+    });
+  });
+
+  wrap.querySelector('#close-draft')?.addEventListener('click', closeDraft);
+  return host;
 }

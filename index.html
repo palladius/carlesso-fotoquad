@@ -114,13 +114,23 @@
       <button id="fq-hof-btn" class="fq-hud-btn" type="button" title="Top 10 Hall of Fame">
         🏆 Hall of Fame
       </button>
-      <puffin-login id="puffin-widget" app-id="carlesso-fotoquad" require-login="false"></puffin-login>
+      <puffin-login
+        id="puffin-widget"
+        app-id="carlesso-fotoquad"
+        api-url="https://puffin-login-932724269481.europe-west1.run.app/v1"
+        require-login="false"
+      ></puffin-login>
     </nav>
 
     <div id="fq-hof-overlay" role="dialog" aria-modal="true" aria-label="FotoQuad Hall of Fame">
       <div class="fq-hof-card">
         <button id="fq-hof-close" class="fq-hof-close" type="button">📸 Torna al Gioco ✕</button>
-        <puffin-leaderboard id="fq-leaderboard" filter-game="carlesso-fotoquad"> </puffin-leaderboard>
+        <puffin-leaderboard
+          id="fq-leaderboard"
+          filter-game="carlesso-fotoquad"
+          api-url="https://puffin-login-932724269481.europe-west1.run.app/v1"
+        >
+        </puffin-leaderboard>
       </div>
     </div>
 

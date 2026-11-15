@@ -12,6 +12,7 @@ export default tseslint.config(
       'test-results',
       'dev-dist',
       'public/src/puffin-login.js',
+      'public/src/puffin-cards.js',
     ],
   },
   js.configs.recommended,

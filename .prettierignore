@@ -9,4 +9,6 @@ conductor
 docs
 *.md
 public/src/puffin-login.js
+public/src/puffin-cards.js
+public/puffin-seed.v1.json
 public/ring.html
